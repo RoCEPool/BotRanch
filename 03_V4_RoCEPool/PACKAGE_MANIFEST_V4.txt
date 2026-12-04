@@ -1,0 +1,26 @@
+BotRanch V4 Complete Package
+
+Core
+- botranch_robot_v4_core.py: four-arm kinematics, configuration validation, BotRanch pipeline state
+- blender_botranch_robot_v4.py: Blender scene/model/animation and native MP4 renderer
+- render_preview_v4.py: automatic non-Blender 1080P validation video generator
+- run_v4_all.sh: one-command macOS/Linux validation workflow
+
+Configuration
+- config/robot_config_v4.yaml: arm count, 3 cm arm diameter, 4–12 facets, chamber diameter 15–50 cm, animation and pipeline settings
+
+Tests
+- tests/test_runner_v4.py: 10 automated validation tests
+
+Results
+- output/BotRanch_V4_Demo_1080p.mp4
+- output/BotRanch_V4_Test_Report.xlsx
+- output/test_results_v4.txt
+- output/video_probe_v4.json
+
+Documentation
+- README_MACOS_V4.md
+- requirements.txt
+
+Baseline
+- v3_source/: retained V3 Python/config/documentation source for comparison

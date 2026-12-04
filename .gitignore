@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+local_output/
+simulation/
+*.log
+*.mp4
+*.blend1
+.DS_Store

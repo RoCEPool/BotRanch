@@ -1,0 +1,29 @@
+BotRanch V3 Complete Package
+
+Core programs:
+- botranch_robot_v3_core.py              Shared configuration, kinematics, facets, pipeline state
+- blender_botranch_robot_v3.py           Blender 4.x model/animation/render program
+- render_preview_v3.py               Automated non-Blender 1080P validation video generator
+- tests/test_runner_v3.py             7-test automated validation suite
+- run_v3_all.sh                       One-command video generation + testing
+
+Configuration:
+- config/robot_config.yaml            face_count adjustable from 4 to 12; default 12
+
+Outputs:
+- output/BotRanch_V3_Demo_1080p.mp4
+- output/BotRanch_V3_Test_Report.xlsx
+- output/test_results_v3.txt
+- output/video_probe_v3.json
+
+Documentation:
+- README_MACOS_V3.md
+- docs/V3_reference_design.png
+- requirements.txt
+
+Default validated specification:
+- Diameter: 0.03 m
+- Faceted surfaces: 12, uniformly spaced at 30 degrees
+- Configurable surfaces: 4 through 12
+- Video: H.264 1920x1080, 30 fps, 30 seconds
+- Test result: 7/7 PASS

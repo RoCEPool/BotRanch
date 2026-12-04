@@ -1,0 +1,7 @@
+fastapi>=0.110,<1
+uvicorn>=0.27,<1
+python-multipart>=0.0.9
+openai>=1.30,<3
+numpy>=1.26,<3
+PyYAML>=6.0,<7
+opencv-python>=4.9,<5

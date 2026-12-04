@@ -1,0 +1,19 @@
+robot:
+  name: BotRanch_3DOF_Robot_V3
+  link_diameter_m: 0.03
+  face_count: 12
+  min_face_count: 4
+  max_face_count: 12
+  link_lengths_m: [0.42, 0.36, 0.28]
+animation:
+  fps: 30
+  duration_sec: 30
+  resolution: [1920, 1080]
+  camera_orbit_degrees: 360
+pipeline:
+  tensor_pack_mb: 2.37
+  buffer_switch_frames: 15
+  prefetch_depth: 4
+render:
+  engine: BLENDER_EEVEE_NEXT
+  output_file: output/BotRanch_V3_Blender_1080p.mp4

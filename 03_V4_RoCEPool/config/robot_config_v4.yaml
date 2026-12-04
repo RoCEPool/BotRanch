@@ -1,0 +1,31 @@
+system:
+  name: BotRanch_QuadArm_Control_Chamber_V4
+robot:
+  arm_count: 4
+  link_diameter_m: 0.03
+  face_count: 12
+  min_face_count: 4
+  max_face_count: 12
+  link_lengths_m: [0.13, 0.11, 0.09]
+  mount_levels_m: [0.50, 0.50, 0.30, 0.30]
+  mount_azimuth_deg: [0, 180, 90, 270]
+control_chamber:
+  diameter_m: 0.15
+  min_diameter_m: 0.15
+  max_diameter_m: 0.50
+  length_m: 0.50
+  face_count: 12
+  base_diameter_m: 0.25
+  base_height_m: 0.08
+animation:
+  fps: 30
+  duration_sec: 30
+  resolution: [1920, 1080]
+  camera_orbit_degrees: 360
+pipeline:
+  tensor_pack_mb: 4.74
+  buffer_switch_frames: 15
+  prefetch_depth: 8
+render:
+  engine: BLENDER_EEVEE_NEXT
+  output_file: output/BotRanch_V4_Blender_1080p.mp4

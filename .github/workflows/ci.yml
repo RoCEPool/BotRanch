@@ -1,0 +1,21 @@
+name: BotRanch CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m compileall -q .
+      - run: python 01_MVP_and_V2/MVP/test_runner.py
+      - run: python 01_MVP_and_V2/V2/test_runner_v2.py
+      - run: python 02_V3/tests/test_runner_v3.py
+      - run: python 03_V4_RoCEPool/tests/test_runner_v4.py
+      - run: python 03_V4_RoCEPool/tests/test_storage_backend.py
+      - run: python -m pytest -q 04_Physical_AI_V5/test_app.py 04_Physical_AI_V5/tests/test_physical.py
