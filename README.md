@@ -3,30 +3,121 @@
 [![BotRanch CI](https://github.com/RoCEPool/BotRanch/actions/workflows/ci.yml/badge.svg)](https://github.com/RoCEPool/BotRanch/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-BotRanch is a Community Technology Preview of a robot-factory simulation and
-Physical AI data pipeline: robot kinematics and trajectory generation, Blender
-scene construction and rendering, a scene compiler that turns a text or voice
-description into a factory scene, a physical runtime that emits world state and
-sensor telemetry, and a storage path that can run on a RoCEPool mount.
+BotRanch is a robot-factory simulation and Physical AI data pipeline. You
+describe a factory floor in text or by voice; BotRanch compiles the description
+into a validated scene, simulates robot arms and AMRs frame by frame, checks
+clearances and collisions, emits world state and synthetic sensor data, and
+renders the result in Blender. Output can be written to local disk or to a
+[RoCEPool](https://github.com/RoCEPool/rocepool-fs) mount.
 
-## Repository layout
+This repository is a **Community Technology Preview**. It is an executable
+engineering foundation, not a production simulator. Read
+[Status and limits](#status-and-limits) before relying on any result.
 
-| Directory | Contents |
-|---|---|
-| `00_Project_Overview/` | Project history and the SHA-256 source manifest |
-| `01_MVP_and_V2/` | First 3-DOF arm prototype and the V2 demo |
-| `02_V3/` | Configurable faceted arm (4-12 faces), YAML configuration |
-| `03_V4_RoCEPool/` | Four-arm model, POSIX storage backend and RoCEPool benchmark |
-| `04_Physical_AI_V5/` | Scene compiler, physical runtime, FastAPI service and web UI; design documents in `docs/` |
-| `05_Simulation_and_Telemetry/` | Sample clearance time series |
-| `06_Design_Documents_and_Business_Plan/` | Architecture design and hardware configuration (English; Japanese editions in `ja/`) |
+## What is in the box
+
+| Stage | Directory | What it does |
+|---|---|---|
+| MVP | `01_MVP_and_V2/MVP/` | 3-DOF arm data generator that runs with or without Blender (falls back to a mock `bpy`) |
+| V2 | `01_MVP_and_V2/V2/` | Shared kinematics core, Blender demo scene, 1080p preview renderer |
+| V3 | `02_V3/` | Faceted arm with 4-12 faces set in YAML, 360-degree camera orbit |
+| V4 | `03_V4_RoCEPool/` | Four-arm control-chamber model, POSIX storage backend, RoCEPool benchmark |
+| V5 | `04_Physical_AI_V5/` | Scene compiler, physical runtime, FastAPI service, web UI, Blender factory renderer |
+| Data | `05_Simulation_and_Telemetry/` | Sample clearance time series |
+| Docs | `06_Design_Documents_and_Business_Plan/`, `04_Physical_AI_V5/docs/` | Design documents in English and Japanese |
+
+Each stage is self-contained and keeps its own tests, so the history of the
+design can be read stage by stage. V5 is the current line of work.
+
+## How V5 works
+
+```
+description (text or voice)
+        |
+        v
+  scene_compiler.py   ->  scene.json   (factory size, robots, AMRs, obstacles, clearance)
+        |
+        v
+  physical_runtime.py ->  world_state.jsonl, trajectory.csv,
+        |                 depth_*.npy, lidar_*.json, validation.json
+        v
+  factory_blender.py  ->  factory.mp4  (Blender consumes the simulated motion)
+```
+
+- **Scene compiler.** Reads factory dimensions, arm count, AMR count and the
+  safety clearance from an English or Chinese description, validates them
+  (floor 8-200 m by 6-200 m, 1-30 arms, 0-30 AMRs, clearance 0-3 m) and refuses
+  layouts where the robot workcells do not fit.
+- **Physical runtime.** Deterministic per-frame simulation with nanosecond
+  timestamps. Collision checks cover robot links against other links, AMRs and
+  obstacles, plus AMR-to-AMR and AMR-to-obstacle. Depth images and 360-ray
+  LiDAR clouds are produced by analytic ray casting.
+- **Service and UI.** `app.py` exposes `POST /api/jobs`, `GET /api/jobs/{id}`,
+  file download and `POST /api/transcribe` (OpenAI speech-to-text). The web UI
+  lets you record or type a description, edit the transcript, choose
+  720p to 4K, 12-60 FPS, 1-120 s and 8-512 Cycles samples, then poll the job.
+- **Storage.** The default backend expects a RoCEPool FUSE mount at
+  `/mnt/rocepool` and fails closed if it is absent. Local output must be
+  selected explicitly (`local_demo`).
 
 ## Quick start
 
+Python 3.12 is the version exercised in CI.
+
 ```bash
+git clone https://github.com/RoCEPool/BotRanch.git
+cd BotRanch
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
+```
 
+### Run a simulation without Blender
+
+```bash
+cd 04_Physical_AI_V5
+python -c "from scene_compiler import compile_scene; from physical_runtime import generate; \
+generate(compile_scene('20 m x 12 m factory, 5 robot arms, 3 AMR, 500 mm clearance'), 'demo_simulation', fps=30, seconds=2)"
+```
+
+This writes `scene.json`, `world_state.jsonl`, `trajectory.csv`, depth and
+LiDAR samples, and `validation.json` (frame count, minimum clearance, collision
+frames and the methods used) into `demo_simulation/`.
+
+### Run the web service
+
+```bash
+cd 04_Physical_AI_V5
+export BLENDER_BIN=/path/to/blender        # Blender 4.x, needed for rendering
+export OPENAI_API_KEY=...                  # optional, only for voice input
+export BOTRANCH_OUTPUT_ROOT=/mnt/rocepool/botranch   # default
+uvicorn app:app --host 0.0.0.0 --port 8080
+```
+
+Open `http://localhost:8080`. For a machine without a RoCEPool mount, choose
+**Local validation mode** in the storage menu. Browser microphone access needs
+HTTPS or localhost. The API key stays on the server. Do not expose this demo
+server publicly without authentication, TLS and rate limits.
+
+### Benchmark storage on a RoCEPool mount
+
+```bash
+cd 03_V4_RoCEPool
+python benchmark_storage.py --rocepool /mnt/rocepool --size-mb 16 --iterations 5
+```
+
+The benchmark writes, fsyncs, reads back and SHA-256-verifies the same data on
+local disk and on the mount, and reports median MiB/s for each. It refuses to
+run if the RoCEPool path is not a mountpoint. See
+[ROCEPOOL_INTEGRATION.md](03_V4_RoCEPool/ROCEPOOL_INTEGRATION.md).
+
+### Earlier stages
+
+Each stage has its own guide: [V2](01_MVP_and_V2/V2/README_MACOS.md),
+[V3](02_V3/README_MACOS_V3.md), [V4](03_V4_RoCEPool/README_MACOS_V4.md).
+
+## Tests
+
+```bash
 python 01_MVP_and_V2/MVP/test_runner.py
 python 01_MVP_and_V2/V2/test_runner_v2.py
 python 02_V3/tests/test_runner_v3.py
@@ -35,21 +126,76 @@ python 03_V4_RoCEPool/tests/test_storage_backend.py
 python -m pytest -q 04_Physical_AI_V5/test_app.py 04_Physical_AI_V5/tests/test_physical.py
 ```
 
-Python 3.12 is the version exercised in CI. Blender 4.x is needed only for the
-native scene and render scripts; the tests do not require it.
+CI runs exactly these on every push and pull request. Tests that need a
+rendered video are skipped, because generated video is not part of the
+repository. None of the tests needs Blender.
+
+## Documentation
+
+All documents are provided in English, with Japanese editions in a `ja/`
+folder next to them.
+
+| Document | Location |
+|---|---|
+| Phase 1 single-model continuous decoding design | `04_Physical_AI_V5/docs/` |
+| Four-corner camera 3D layout, edge inference box concept figures | `04_Physical_AI_V5/docs/` |
+| 7B edge + 30B AWS two-tier architecture design | `06_Design_Documents_and_Business_Plan/` |
+| Supermicro standard hardware configuration | `06_Design_Documents_and_Business_Plan/` |
+| MVP macOS installation and operating guide | `01_MVP_and_V2/` |
+
+The design documents describe the target architecture: a small real-time model
+at the factory edge that holds final execution authority, a larger model in the
+cloud for simulation and scheduling, and RoCEPool as the shared data plane.
+Much of that architecture is design, not code in this repository.
 
 ## Status and limits
 
-This is a preview, not a production system. See
-[OPEN_SOURCE_READINESS.md](OPEN_SOURCE_READINESS.md) for what has been verified
-and what has not. In particular: Blender headless rendering, a live RoCEPool
-mount and AWS EFA counters have not been validated by this repository's CI, and
-multi-node render dispatch is future work.
+What CI verifies: every source file compiles, and the MVP, V2, V3, V4, storage
+round-trip and V5 scene-compiler, physical-runtime and API tests pass.
 
-The historical versions here are reconstructed from archived release snapshots;
-there was no original Git history. See
-[00_Project_Overview/PROJECT_HISTORY.md](00_Project_Overview/PROJECT_HISTORY.md).
+What has **not** been verified here:
+
+- Blender headless rendering. No render is run in CI.
+- A live RoCEPool mount, and RDMA or AWS EFA counters. No measured
+  RoCEPool performance result is claimed.
+- Multi-node operation. V5 runs single-worker Blender jobs; three-node frame
+  dispatch, worker retry, distributed locking and deterministic merge are
+  future work, whatever storage backend is selected.
+
+Limits of the simulation itself:
+
+- Factory geometry is synthetic and the kinematics are illustrative, not
+  calibrated industrial robot models.
+- Collision checking is discrete, using capsule centerlines, spheres and
+  axis-aligned boxes. It is not continuous or mesh-accurate.
+- Depth and LiDAR are analytic ray casts against simplified shapes, not
+  Blender mesh-level sensor simulation.
+- A requested clearance is a threshold that is checked and reported, not a
+  guarantee of a collision-free trajectory.
+- Only factory size, arm count, AMR count and clearance are read from a
+  description. Detailed instructions such as assembly sequencing are not
+  compiled.
+
+More detail is in [OPEN_SOURCE_READINESS.md](OPEN_SOURCE_READINESS.md) and the
+[V5 README](04_Physical_AI_V5/README.md).
+
+## Project history
+
+Development began in July 2026 and the project was consolidated under the
+BotRanch name in November 2026. There was no original Git history: the staged
+versions here are reconstructed from archived release snapshots. See
+[PROJECT_HISTORY.md](00_Project_Overview/PROJECT_HISTORY.md).
+`00_Project_Overview/SOURCE_MANIFEST.csv` lists the size and SHA-256 of every
+file in the repository.
+
+## Contributing
+
+Issues and pull requests are welcome. Please keep contributions in English and
+make sure the test commands above pass.
 
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+RoCEPool, AWS, Blender, Supermicro, NVIDIA and other names belong to their
+respective owners and are used here only to identify those components.
