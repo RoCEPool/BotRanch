@@ -17,7 +17,7 @@ sensor telemetry, and a storage path that can run on a RoCEPool mount.
 | `01_MVP_and_V2/` | First 3-DOF arm prototype and the V2 demo |
 | `02_V3/` | Configurable faceted arm (4-12 faces), YAML configuration |
 | `03_V4_RoCEPool/` | Four-arm model, POSIX storage backend and RoCEPool benchmark |
-| `04_Physical_AI_V5/` | Scene compiler, physical runtime, FastAPI service and web UI |
+| `04_Physical_AI_V5/` | Scene compiler, physical runtime, FastAPI service and web UI; design documents in `docs/` |
 | `05_Simulation_and_Telemetry/` | Sample clearance time series |
 | `06_Design_Documents_and_Business_Plan/` | Architecture design and hardware configuration (English; Japanese editions in `ja/`) |
 
