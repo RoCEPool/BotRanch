@@ -4,8 +4,9 @@ import numpy as np
 from botranch_robot_v3_core import load_config,joint_angles,forward_kinematics,pipeline_state
 ROOT=Path(__file__).resolve().parent; cfg=load_config(ROOT/'config/robot_config.yaml')
 W,H=cfg.resolution; frames=cfg.fps*cfg.duration_sec
-raw=str(ROOT/'output/v3_preview_raw.mp4'); out=str(ROOT/'output/BotRanch_V3_Demo_1080p.mp4')
+(ROOT/'output').mkdir(exist_ok=True); raw=str(ROOT/'output/v3_preview_raw.mp4'); out=str(ROOT/'output/BotRanch_V3_Demo_1080p.mp4')
 writer=cv2.VideoWriter(raw,cv2.VideoWriter_fourcc(*'mp4v'),cfg.fps,(W,H))
+if not writer.isOpened(): raise SystemExit(f'cannot open video writer for {raw}')
 font=cv2.FONT_HERSHEY_SIMPLEX
 
 def project(p,orbit):

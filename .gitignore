@@ -9,3 +9,6 @@ simulation/
 *.mp4
 *.blend1
 .DS_Store
+
+# Reference demo videos are committed; other rendered output is not.
+!**/demo/*.mp4

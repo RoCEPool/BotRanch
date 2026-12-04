@@ -18,7 +18,7 @@ scene.render.resolution_x,scene.render.resolution_y=cfg.resolution
 scene.render.resolution_percentage=100; scene.render.fps=cfg.fps
 scene.frame_start=1; scene.frame_end=cfg.fps*cfg.duration_sec
 scene.render.image_settings.file_format='FFMPEG'; scene.render.ffmpeg.format='MPEG4'; scene.render.ffmpeg.codec='H264'
-scene.render.filepath=str(ROOT/'output/BotRanch_V3_Blender_1080p.mp4')
+(ROOT/'output').mkdir(exist_ok=True); scene.render.filepath=str(ROOT/'output/BotRanch_V3_Blender_1080p.mp4')
 
 # Materials
 def mat(name,color,metal=0.8):

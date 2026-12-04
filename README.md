@@ -115,6 +115,23 @@ run if the RoCEPool path is not a mountpoint. See
 Each stage has its own guide: [V2](01_MVP_and_V2/V2/README_MACOS.md),
 [V3](02_V3/README_MACOS_V3.md), [V4](03_V4_RoCEPool/README_MACOS_V4.md).
 
+## Demo videos
+
+Each stage has a 1080p reference video in its `demo/` folder.
+
+| Stage | Video | Length |
+|---|---|---|
+| V2 | `01_MVP_and_V2/V2/demo/BotRanch_V2_Demo_1080p.mp4` | 30 s, 30 FPS |
+| V3 | `02_V3/demo/BotRanch_V3_Demo_1080p.mp4` | 30 s, 30 FPS |
+| V4 | `03_V4_RoCEPool/demo/BotRanch_V4_Demo_1080p.mp4` | 30 s, 30 FPS |
+| V5 | `04_Physical_AI_V5/demo/BotRanch_V5_Telemetry_Dashboard_1080p.mp4` | 12 s, 20 FPS |
+
+The V2, V3 and V4 videos are rendered by the preview scripts in this repository
+(`render_preview_1080p.py`, `render_preview_v3.py`, `render_preview_v4.py`),
+so you can reproduce them. The V5 telemetry dashboard is a visual reference for
+the target dashboard; it is not produced by the V5 code, and its depth and
+LiDAR panels are illustrative.
+
 ## Tests
 
 ```bash
@@ -126,9 +143,9 @@ python 03_V4_RoCEPool/tests/test_storage_backend.py
 python -m pytest -q 04_Physical_AI_V5/test_app.py 04_Physical_AI_V5/tests/test_physical.py
 ```
 
-CI runs exactly these on every push and pull request. Tests that need a
-rendered video are skipped, because generated video is not part of the
-repository. None of the tests needs Blender.
+CI runs exactly these on every push and pull request. Tests that check a
+freshly rendered video are skipped unless you render one first (for example
+with `02_V3/run_v3_all.sh`). None of the tests needs Blender.
 
 ## Documentation
 

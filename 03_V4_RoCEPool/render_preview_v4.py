@@ -3,8 +3,9 @@ import cv2,math,subprocess,json,time
 import numpy as np
 from botranch_robot_v4_core import load_config,all_arm_points,joint_angles,pipeline_state,facet_angles
 ROOT=Path(__file__).resolve().parent; cfg=load_config(ROOT/'config/robot_config_v4.yaml')
-W,H=cfg.resolution; frames=cfg.fps*cfg.duration_sec; raw=str(ROOT/'output/v4_raw.mp4'); out=str(ROOT/'output/BotRanch_V4_Demo_1080p.mp4')
+W,H=cfg.resolution; frames=cfg.fps*cfg.duration_sec; (ROOT/'output').mkdir(exist_ok=True); raw=str(ROOT/'output/v4_raw.mp4'); out=str(ROOT/'output/BotRanch_V4_Demo_1080p.mp4')
 writer=cv2.VideoWriter(raw,cv2.VideoWriter_fourcc(*'mp4v'),cfg.fps,(W,H)); font=cv2.FONT_HERSHEY_SIMPLEX
+if not writer.isOpened(): raise SystemExit(f'cannot open video writer for {raw}')
 
 def project(p,orbit):
  x,y,z=p; ca,sa=math.cos(orbit),math.sin(orbit); xr=ca*x-sa*y; yr=sa*x+ca*y; sc=980/(1.75-yr); return int(W*.48+xr*sc),int(H*.84-z*sc)

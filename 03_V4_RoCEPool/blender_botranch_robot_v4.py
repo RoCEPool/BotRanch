@@ -13,7 +13,7 @@ cfg=load_config(cp)
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene; scene.render.engine='BLENDER_EEVEE_NEXT'; scene.render.resolution_x,scene.render.resolution_y=cfg.resolution; scene.render.resolution_percentage=100; scene.render.fps=cfg.fps
 scene.frame_start=1; scene.frame_end=cfg.fps*cfg.duration_sec; scene.render.image_settings.file_format='FFMPEG'; scene.render.ffmpeg.format='MPEG4'; scene.render.ffmpeg.codec='H264'; scene.render.ffmpeg.constant_rate_factor='MEDIUM'
-scene.render.filepath=str(ROOT/'output/BotRanch_V4_Blender_1080p.mp4')
+(ROOT/'output').mkdir(exist_ok=True); scene.render.filepath=str(ROOT/'output/BotRanch_V4_Blender_1080p.mp4')
 
 def mat(name,c,metal=.75,rough=.25):
  m=bpy.data.materials.new(name); m.diffuse_color=(*c,1); m.metallic=metal; m.roughness=rough; return m
