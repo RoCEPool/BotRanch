@@ -1,5 +1,7 @@
 # BotRanch
 
+English | [日本語](README.ja.md)
+
 [![BotRanch CI](https://github.com/RoCEPool/BotRanch/actions/workflows/ci.yml/badge.svg)](https://github.com/RoCEPool/BotRanch/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
