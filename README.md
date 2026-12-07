@@ -31,6 +31,21 @@ engineering foundation, not a production simulator. Read
 Each stage is self-contained and keeps its own tests, so the history of the
 design can be read stage by stage. V5 is the current line of work.
 
+## Milestones
+
+BotRanch was built in clear stages. Each stage folder opens with a milestone
+document (`00_MILESTONE.md`, Japanese edition `00_マイルストーン.md`) that states
+its goal, what it delivered, the tests that define completion, its limits and
+what it handed to the next stage.
+
+| Milestone | Stage | Period | Status | Document |
+|---|---|---|---|---|
+| M1 | MVP | 2026-07-20 to 2026-07-21 | Completed | [01_MVP_and_V2](01_MVP_and_V2/00_MILESTONE.md) |
+| M2 | V2 | July to October 2026 | Completed | [01_MVP_and_V2](01_MVP_and_V2/00_MILESTONE.md) |
+| M3 | V3 | July to October 2026 | Completed | [02_V3](02_V3/00_MILESTONE.md) |
+| M4 | V4 and RoCEPool integration | July to October 2026 | Completed | [03_V4_RoCEPool](03_V4_RoCEPool/00_MILESTONE.md) |
+| M5 | Physical AI V5 | 2026-10-25 onward | Current | [04_Physical_AI_V5](04_Physical_AI_V5/00_MILESTONE.md) |
+
 ## How V5 works
 
 ```
