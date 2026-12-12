@@ -18,4 +18,4 @@ jobs:
       - run: python 02_V3/tests/test_runner_v3.py
       - run: python 03_V4_RoCEPool/tests/test_runner_v4.py
       - run: python 03_V4_RoCEPool/tests/test_storage_backend.py
-      - run: python -m pytest -q 04_Physical_AI_V5/test_app.py 04_Physical_AI_V5/tests/test_physical.py
+      - run: python -m pytest -q 04_Physical_AI_V5/test_app.py 04_Physical_AI_V5/tests/test_physical.py 04_Physical_AI_V5/tests/test_decode_loop.py 04_Physical_AI_V5/tests/test_two_tier.py 04_Physical_AI_V5/tests/test_distributed_render.py

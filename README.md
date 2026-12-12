@@ -77,6 +77,24 @@ description (text or voice)
   `/mnt/rocepool` and fails closed if it is absent. Local output must be
   selected explicitly (`local_demo`).
 
+## Reference implementations
+
+Three parts of the design documents are implemented in V5 as tested software
+references. Each has its own README stating what it covers and what it does not.
+
+| Package | Implements | Stand-ins used |
+|---|---|---|
+| [`decode_loop/`](04_Physical_AI_V5/decode_loop/README.md) | Phase 1 continuous decoding closed loop: one submission, token loop with a constrained action grammar, versioned actions, execution gate, feedback, replanning | Table-driven policy instead of a model; simulated workstation |
+| [`two_tier/`](04_Physical_AI_V5/two_tier/README.md) | Edge/cloud control plane: signed, expiring task graphs, simulation evidence, edge gate, local safety check, offline behaviour | Rule-based planners instead of the 30B and 7B models; both tiers in one process |
+| [`distributed_render/`](04_Physical_AI_V5/distributed_render/README.md) | Multi-node rendering: frame shards, lease locks, retry, takeover after a crash, verified deterministic merge | Worker processes on one machine; software preview renderer |
+
+```bash
+cd 04_Physical_AI_V5
+python -m decode_loop.run_cases --cycles 200
+python -m two_tier.run_demo
+python -m distributed_render.cli run-local /tmp/botranch_job --workers 3 --seconds 4
+```
+
 ## Quick start
 
 Python 3.12 is the version exercised in CI.
@@ -157,7 +175,7 @@ python 01_MVP_and_V2/V2/test_runner_v2.py
 python 02_V3/tests/test_runner_v3.py
 python 03_V4_RoCEPool/tests/test_runner_v4.py
 python 03_V4_RoCEPool/tests/test_storage_backend.py
-python -m pytest -q 04_Physical_AI_V5/test_app.py 04_Physical_AI_V5/tests/test_physical.py
+python -m pytest -q 04_Physical_AI_V5/test_app.py 04_Physical_AI_V5/tests
 ```
 
 CI runs exactly these on every push and pull request. Tests that check a
@@ -180,21 +198,30 @@ folder next to them.
 The design documents describe the target architecture: a small real-time model
 at the factory edge that holds final execution authority, a larger model in the
 cloud for simulation and scheduling, and RoCEPool as the shared data plane.
-Much of that architecture is design, not code in this repository.
+The control flow of that architecture now exists here as software references
+(see [Reference implementations](#reference-implementations)); the models,
+the edge hardware and the multi-node deployment do not.
 
 ## Status and limits
 
 What CI verifies: every source file compiles, and the MVP, V2, V3, V4, storage
-round-trip and V5 scene-compiler, physical-runtime and API tests pass.
+round-trip and V5 scene-compiler, physical-runtime, API, decode-loop, two-tier
+and distributed-render tests pass.
 
 What has **not** been verified here:
 
 - Blender headless rendering. No render is run in CI.
 - A live RoCEPool mount, and RDMA or AWS EFA counters. No measured
   RoCEPool performance result is claimed.
-- Multi-node operation. V5 runs single-worker Blender jobs; three-node frame
-  dispatch, worker retry, distributed locking and deterministic merge are
-  future work, whatever storage backend is selected.
+- Multi-node operation on real nodes. Frame dispatch, worker retry, lease
+  locks and deterministic merge are implemented in `distributed_render/` and
+  tested with several processes on one machine, not on three nodes or on a
+  RoCEPool mount. Its Blender shard mode has not been run, and the web service
+  still submits single-worker jobs.
+- The models and devices of the design. The decode loop and the two-tier
+  control plane run rule-based stand-ins for the models against a simulated
+  workstation; there is no trained model, FPGA or ASIC, network transport or
+  safety PLC behind them.
 
 Limits of the simulation itself:
 

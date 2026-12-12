@@ -27,8 +27,8 @@ Open `http://localhost:8080` (or use HTTPS for remote microphone access). Browse
 ## AWS three-node operation — integration contract
 
 1. Deploy and verify the RoCEPool FUSE mount at `/mnt/rocepool` on **all 3 nodes**; verify mount identity, RW, durability and actual RDMA/EFA provider counters separately.
-2. This release implements **single-worker Blender jobs** and shared mount output. It **does not implement three-node frame dispatch, retries, distributed locks, AWS provisioning, or EFA verification**. Do not infer distributed rendering from the selected backend.
-3. For distributed rendering, add a scheduler splitting 900 frames into 3×300, write lossless frames to unique per-worker paths, and merge deterministically with ffmpeg. Keep world state and animation seed fixed across workers.
+2. The web service (`app.py`) submits **single-worker Blender jobs** and shared mount output. It does not provision AWS or verify EFA. Do not infer distributed rendering from the selected backend.
+3. Distributed rendering is implemented separately in [`distributed_render/`](distributed_render/README.md): frame shards, lease locks on the shared directory, retry, takeover after a worker crash and a verified deterministic merge. It is tested with several worker processes on one machine. It has not been run on three nodes or on a RoCEPool mount, and its Blender shard mode has not been run.
 4. AWS L40S `g6e` instance EFA availability is SKU-dependent; verify specific type and region before purchase. RoCEPool's EFA/libfabric support and FUSE mounts must be validated on the deployed instances.
 
 ## Important limits
@@ -61,3 +61,11 @@ python -m pip install numpy pytest
 python -m pytest -q tests/test_physical.py
 python -c "from scene_compiler import compile_scene; from physical_runtime import generate; generate(compile_scene('20 m x 12 m factory, 5 robot arms, 3 AMR, 500 mm clearance'),'demo_simulation',fps=30,seconds=2)"
 ```
+
+## Reference implementations of the design documents
+
+- [`decode_loop/`](decode_loop/README.md): Phase 1 continuous decoding closed loop at a fixed workstation.
+- [`two_tier/`](two_tier/README.md): edge/cloud control plane with signed task graphs and an edge gate.
+- [`distributed_render/`](distributed_render/README.md): multi-node frame rendering over a shared directory.
+
+Each is a tested software reference. The decoder and planners are rule-based stand-ins for models, the workstation is simulated, and nothing here has run on target hardware or on multiple nodes. Each README lists exactly what is covered.
