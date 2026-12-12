@@ -12,7 +12,14 @@ import json
 import statistics
 from typing import Callable, Dict, List
 
-from .coordinator import TaskResult, build
+from . import coordinator
+from .coordinator import TaskResult
+
+DECODER_FACTORY = None      # set to a callable returning a decoder to run the cases on another decoder
+
+
+def build():
+    return coordinator.build(decoder=DECODER_FACTORY() if DECODER_FACTORY else None)
 
 
 def case_normal(i):

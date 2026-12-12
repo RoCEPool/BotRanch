@@ -19,6 +19,8 @@ class CloudPlanner:
     def __init__(self, spec: Dict[str, object], key: bytes, clock=time.time) -> None:
         self.spec, self.key, self.clock = spec, key, clock
         self.telemetry_received: Dict[str, Dict[str, object]] = {}     # by idempotency key
+        self.planner_name = "rule-enumeration"
+        self.goal = ""
 
     # ------------------------------------------------------------ planning
     def candidates(self, robots_wanted: int, amrs_wanted: int) -> List[List[Dict[str, object]]]:
@@ -44,8 +46,13 @@ class CloudPlanner:
         """
         required = float(self.spec["constraints"]["minimum_clearance_m"])
         evaluated, best, tried = 0, None, {}
-        for steps in self.candidates(robots_wanted, amrs_wanted):
-            scale = next(s["value"] for s in steps if s["kind"] == "SET_AMR_SPEED_SCALE")
+        self.goal = goal
+
+        def speed(steps):
+            return next(s["value"] for s in steps if s["kind"] == "SET_AMR_SPEED_SCALE")
+
+        for steps in sorted(self.candidates(robots_wanted, amrs_wanted), key=speed, reverse=True):
+            scale = speed(steps)
             if best is not None and scale < best[3]:
                 break
             if tried.get(scale, 0) >= max_per_speed:
@@ -62,7 +69,7 @@ class CloudPlanner:
             return None
         _, steps, ev, scale = best
         now = self.clock()
-        evidence = dict(ev, scene_version=scene_version(self.spec), candidates_evaluated=evaluated,
+        evidence = dict(ev, scene_version=scene_version(self.spec), candidates_evaluated=evaluated, planner=self.planner_name,
                         method="discrete capsule/sphere/AABB clearance; evidence only")
         graph = TaskGraph(
             task_id="tg-" + uuid.uuid4().hex[:10], idempotency_key=uuid.uuid4().hex, goal=goal,

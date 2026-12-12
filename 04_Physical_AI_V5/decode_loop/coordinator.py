@@ -74,7 +74,8 @@ class TaskCoordinator:
             epoch += 1
             snapshot = self.sim.snapshot(grip_failures)
             self.controller.set_epoch(task_id, epoch)
-            self.decoder.submit(DecodeRequest(task_id, epoch, snapshot))
+            previous = res.revocations[-1].reason if res.revocations else ""
+            self.decoder.submit(DecodeRequest(task_id, epoch, snapshot, revocation_reason=previous))
             log.append({"event": "submit", "task_id": task_id, "plan_epoch": epoch,
                         "snapshot_version": snapshot.version})
             first_of_plan = True
@@ -171,9 +172,12 @@ class TaskCoordinator:
         return True
 
 
-def build(queue_capacity: int = 4, model=None):
-    """A fresh workstation, controller, decoder and coordinator wired together."""
+def build(queue_capacity: int = 4, model=None, decoder=None):
+    """A fresh workstation, controller, decoder and coordinator wired together.
+
+    Pass ``decoder`` to use another decoder with the same interface, such as ``LLMDecoder``.
+    """
     sim = WorkstationSim()
     controller = ActionController(sim)
-    decoder = OnDeviceDecoder(model=model, queue_capacity=queue_capacity)
+    decoder = decoder or OnDeviceDecoder(model=model, queue_capacity=queue_capacity)
     return sim, controller, decoder, TaskCoordinator(sim, controller, decoder)

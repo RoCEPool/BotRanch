@@ -158,6 +158,8 @@ class EdgeRuntime:
             reason = Reason.MODEL_TIMEOUT
         elif not self._structured(out):
             reason = Reason.MODEL_UNSTRUCTURED_OUTPUT
+        elif not self._within_task(g, out):
+            reason = Reason.MODEL_EXCEEDS_TASK
         if reason:
             self.consecutive_anomalies += 1
             if self.consecutive_anomalies >= self.anomaly_limit:
@@ -174,6 +176,25 @@ class EdgeRuntime:
             if not isinstance(s, dict) or s.get("kind") not in STEP_KINDS or any(k in s for k in JOINT_COMMAND_KEYS):
                 return False
         return True
+
+    @staticmethod
+    def _within_task(g: TaskGraph, out) -> bool:
+        """The local model may narrow an approved task, never widen it."""
+        approved = {s["id"] for s in g.steps if s["kind"].startswith("ACTIVATE_")}
+        limit = float(g.constraints.get("max_amr_speed_scale", 0))
+        for s in out["steps"]:
+            if s["kind"].startswith("ACTIVATE_") and s.get("id") not in approved:
+                return False
+            if s["kind"] == "SET_AMR_SPEED_SCALE":
+                try:
+                    if not 0 < float(s.get("value")) <= limit:
+                        return False
+                except (TypeError, ValueError):
+                    return False
+        try:
+            return 0 < float(out.get("horizon_s", 0)) <= float(g.constraints["horizon_s"])
+        except (TypeError, ValueError):
+            return False
 
     def _decide(self, g: TaskGraph, decision: str, reason: str, **extra) -> Dict[str, object]:
         record = {"idempotency_key": uuid.uuid4().hex, "task_id": g.task_id, "task_key": g.idempotency_key,

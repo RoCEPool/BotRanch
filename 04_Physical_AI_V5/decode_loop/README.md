@@ -36,10 +36,16 @@ python -m decode_loop.run_cases --cycles 200
 
 ## What this is not
 
-- **Not a model.** `ReferencePolicyModel` is a table-driven policy that
-  produces logits for the reference plan. It stands in for the decoder model so
-  that the loop, grammar, commit and queue logic can be exercised. Any object
-  with `next_logits(prefix, snapshot)` can replace it.
+- **The default decoder is not a model.** `ReferencePolicyModel` is a
+  table-driven policy that produces logits for the reference plan, so that the
+  loop, grammar, commit and queue logic can be exercised anywhere.
+- **A real model can be plugged in, but no result is recorded yet.**
+  `llm_decoder.py` drives the same loop from a locally served model: one
+  streaming request per plan, decoding constrained to the action schema by the
+  server, actions published as they complete. `../run_real_models.sh` runs
+  every case on it and writes `real_model_report.json`. The adapter is tested
+  against a scripted stand-in server only; how well a given model plans is
+  whatever that report shows on the machine that runs it.
 - **Not a device.** There is no FPGA or ASIC, no KV memory, no DMA and no
   eXiom path here. `kv_committed` only tracks the commit position.
 - **Not a workstation.** The scene is a small state machine, not Blender and

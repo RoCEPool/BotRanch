@@ -104,6 +104,7 @@ class DecodeRequest:
     max_new_tokens: int = 64
     model_version: str = MODEL_VERSION
     grammar_version: str = GRAMMAR_VERSION
+    revocation_reason: str = ""    # why the previous plan of this task was revoked, if any
 
 
 @dataclass(frozen=True)

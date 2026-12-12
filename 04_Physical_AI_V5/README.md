@@ -68,4 +68,4 @@ python -c "from scene_compiler import compile_scene; from physical_runtime impor
 - [`two_tier/`](two_tier/README.md): edge/cloud control plane with signed task graphs and an edge gate.
 - [`distributed_render/`](distributed_render/README.md): multi-node frame rendering over a shared directory.
 
-Each is a tested software reference. The decoder and planners are rule-based stand-ins for models, the workstation is simulated, and nothing here has run on target hardware or on multiple nodes. Each README lists exactly what is covered.
+Each is a tested software reference. By default the decoder and planners are rule-based stand-ins for models; `./run_real_models.sh` runs the decode loop and the two-tier flow on real models served locally by Ollama (7B-class and 30B-class) and writes `real_model_report.json`. Apart from that, the workstation is simulated, and nothing here has run on target hardware or on multiple nodes. Each README lists exactly what is covered.

@@ -42,9 +42,15 @@ continues, telemetry backfilled once), and an audit record for every decision.
 
 ## What this is not
 
-- **No 30B and no 7B model.** `CloudPlanner` enumerates candidate plans and
-  `EdgePolicy` passes approved steps through. They hold the places of the two
-  models so that the contract around them can be tested.
+- **The default planners are not models.** `CloudPlanner` enumerates
+  candidate plans and `EdgePolicy` passes approved steps through.
+- **Real models can be plugged in, but no result is recorded yet.**
+  `llm_planners.py` puts a locally served model in each place: the cloud model
+  proposes candidates that the twin then filters, and the edge model proposes
+  a local intent that may narrow the approved task but never widen it.
+  `../run_real_models.sh` runs both and writes `real_model_report.json`. The
+  adapters are tested against a scripted stand-in server only. A general
+  30B-class and 7B-class language model is not the VLA model of the design.
 - **No network.** Both tiers run in one process; there is no mTLS, transport
   or AWS deployment. The shared HMAC key stands in for device identity.
 - **No real actuator or safety PLC.** `SafetyController` models the rule that
