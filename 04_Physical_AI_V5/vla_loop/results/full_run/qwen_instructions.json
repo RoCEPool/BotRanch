@@ -1,0 +1,102 @@
+{
+ "0": {
+  "request": "把那罐字母汤放到篮子里",
+  "reply": "{\"instruction\": \"pick up the alphabet soup and place it in the basket\"}",
+  "instruction": "pick up the alphabet soup and place it in the basket",
+  "seconds": 29.049,
+  "eval_count": 17,
+  "eval_duration_s": 3.349405,
+  "canonical": "pick up the alphabet soup and place it in the basket",
+  "matches_canonical": true
+ },
+ "1": {
+  "request": "帮我把奶油奶酪装进篮子",
+  "reply": "{\"instruction\": \"pick up the cream cheese and place it in the basket\"}",
+  "instruction": "pick up the cream cheese and place it in the basket",
+  "seconds": 4.433,
+  "eval_count": 17,
+  "eval_duration_s": 3.329369,
+  "canonical": "pick up the cream cheese and place it in the basket",
+  "matches_canonical": true
+ },
+ "2": {
+  "request": "沙拉酱拿起来，放进篮子里去",
+  "reply": "{\"instruction\": \"pick up the salad dressing and place it in the basket\"}",
+  "instruction": "pick up the salad dressing and place it in the basket",
+  "seconds": 4.612,
+  "eval_count": 17,
+  "eval_duration_s": 3.290199,
+  "canonical": "pick up the salad dressing and place it in the basket",
+  "matches_canonical": true
+ },
+ "3": {
+  "request": "请把烧烤酱放进篮子",
+  "reply": "{\"instruction\": \"pick up the bbq sauce and place it in the basket\"}",
+  "instruction": "pick up the bbq sauce and place it in the basket",
+  "seconds": 4.826,
+  "eval_count": 18,
+  "eval_duration_s": 3.649257,
+  "canonical": "pick up the bbq sauce and place it in the basket",
+  "matches_canonical": true
+ },
+ "4": {
+  "request": "那瓶番茄酱（ketchup），帮我收到篮子里",
+  "reply": "{\"instruction\": \"pick up the ketchup and place it in the basket\"}",
+  "instruction": "pick up the ketchup and place it in the basket",
+  "seconds": 5.173,
+  "eval_count": 17,
+  "eval_duration_s": 3.492264,
+  "canonical": "pick up the ketchup and place it in the basket",
+  "matches_canonical": true
+ },
+ "5": {
+  "request": "把番茄沙司罐头放进篮子",
+  "reply": "{\"instruction\": \"pick up the tomato sauce and place it in the basket\"}",
+  "instruction": "pick up the tomato sauce and place it in the basket",
+  "seconds": 4.581,
+  "eval_count": 17,
+  "eval_duration_s": 3.182124,
+  "canonical": "pick up the tomato sauce and place it in the basket",
+  "matches_canonical": true
+ },
+ "6": {
+  "request": "黄油放篮子里",
+  "reply": "{\"instruction\": \"pick up the butter and place it in the basket\"}",
+  "instruction": "pick up the butter and place it in the basket",
+  "seconds": 4.04,
+  "eval_count": 16,
+  "eval_duration_s": 2.969658,
+  "canonical": "pick up the butter and place it in the basket",
+  "matches_canonical": true
+ },
+ "7": {
+  "request": "把牛奶拿起来放进篮子",
+  "reply": "{\"instruction\": \"pick up the milk and place it in the basket\"}",
+  "instruction": "pick up the milk and place it in the basket",
+  "seconds": 3.998,
+  "eval_count": 16,
+  "eval_duration_s": 2.914422,
+  "canonical": "pick up the milk and place it in the basket",
+  "matches_canonical": true
+ },
+ "8": {
+  "request": "巧克力布丁，放到篮子里",
+  "reply": "{\"instruction\": \"pick up the chocolate pudding and place it in the basket\"}",
+  "instruction": "pick up the chocolate pudding and place it in the basket",
+  "seconds": 4.332,
+  "eval_count": 17,
+  "eval_duration_s": 3.076476,
+  "canonical": "pick up the chocolate pudding and place it in the basket",
+  "matches_canonical": true
+ },
+ "9": {
+  "request": "麻烦把橙汁放进篮子里",
+  "reply": "{\"instruction\": \"pick up the orange juice and place it in the basket\"}",
+  "instruction": "pick up the orange juice and place it in the basket",
+  "seconds": 4.384,
+  "eval_count": 17,
+  "eval_duration_s": 3.110659,
+  "canonical": "pick up the orange juice and place it in the basket",
+  "matches_canonical": true
+ }
+}

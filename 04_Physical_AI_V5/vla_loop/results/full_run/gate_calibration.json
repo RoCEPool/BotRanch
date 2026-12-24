@@ -1,0 +1,26 @@
+{
+ "episodes": 20,
+ "steps": 3714,
+ "eef_min": [
+  -0.1703,
+  -0.2712,
+  0.0088
+ ],
+ "eef_max": [
+  0.143,
+  0.2807,
+  0.3534
+ ],
+ "max_pos_step": 1.3583,
+ "max_rot_step": 0.298,
+ "range_limit": [
+  1.149,
+  1.1302,
+  1.2215,
+  1.0,
+  1.0,
+  1.0,
+  1.2908
+ ],
+ "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step; per-dimension range limit = max(1, 1.2 x largest baseline |action|), commands inside it are saturated to [-1, 1]"
+}

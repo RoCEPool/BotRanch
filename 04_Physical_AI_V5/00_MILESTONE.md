@@ -52,6 +52,15 @@ and collision checks, synthetic sensor data and a Blender video.
   12 s at 20 FPS. It is a visual reference for the target dashboard, not
   output of the V5 code.
 
+## Real-model closed loop (2026-12-24)
+
+The front-end control chain ran end to end with real models in a physics simulation: Qwen2.5 7B turns a request into
+a trained instruction, SmolVLA generates the actions, a deterministic gate checks every action, and LIBERO (MuJoCo)
+executes them. 100 episodes on a laptop GPU, no program errors: baseline success 15/20, gate transparent in normal
+operation (0 blocks), all 128 injected faults blocked, and without the gate a single NaN action ends the episode.
+Inference takes about 2.2 s on that GPU, so this is a logic result, not a real-time one; the cloud tier and the link
+between tiers were not part of it. Report and all data: [`vla_loop/README.md`](vla_loop/README.md).
+
 ## Completion criteria so far
 
 `tests/test_physical.py`:

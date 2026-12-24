@@ -61,3 +61,9 @@ python -m pip install numpy pytest
 python -m pytest -q tests/test_physical.py
 python -c "from scene_compiler import compile_scene; from physical_runtime import generate; generate(compile_scene('20 m x 12 m factory, 5 robot arms, 3 AMR, 500 mm clearance'),'demo_simulation',fps=30,seconds=2)"
 ```
+
+## Real-model closed loop
+
+`vla_loop/` holds the first end-to-end run with real models (Qwen2.5 7B for task understanding, SmolVLA for actions,
+a deterministic gate, LIBERO/MuJoCo for execution), its test report and all recorded data. See
+[`vla_loop/README.md`](vla_loop/README.md).
