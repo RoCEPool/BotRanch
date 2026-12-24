@@ -148,6 +148,7 @@ Begrenzung umgestellt; `results/probes/` enthält die Daten von vor dieser Ände
 | `../results/probes/` | Episoden der Vorversuche (erste Gate-Fassung). |
 | `../results/logs/` | Konsolenprotokolle von Schnelltest, Vorversuch und Hauptlauf. |
 | `../launch/` | Die Shell-Skripte, die die Umgebung in WSL2 aufgebaut und jeden Schritt gestartet haben. |
+| `../figures/` | Der Test Phase für Phase als ein langes Bild, auf Englisch und auf Deutsch. |
 
 Die Benutzeranfragen in `USER_REQUESTS` und ihre Kopien in den Protokollen sind Testeingaben und bewusst auf
 Chinesisch belassen.

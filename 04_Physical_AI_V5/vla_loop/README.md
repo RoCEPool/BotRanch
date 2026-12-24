@@ -153,6 +153,7 @@ calibrated limit with saturation described above; `results/probes/` keeps the da
 | `launch/` | The shell scripts that built the environment in WSL2 and started each step. Paths assume the work folder `D:\BotRanch_work` (`/mnt/d/BotRanch_work`). |
 | `ja/` | Japanese edition of this report. |
 | `de/` | German edition of this report. |
+| `figures/` | The test shown stage by stage as one long image, in English and in German. |
 
 ## Reproduce
 
