@@ -118,5 +118,11 @@ for i in range(1,frames+1):
   s.frame_set(i)
 s.frame_set(1)
 print('BotRanch_FACTORY_READY',frames,'frames',cfg['width'],cfg['height'])
+# Optional shard mode for distributed rendering: render only a frame range as a PNG sequence.
+# Frames on the command line are 0-based; Blender frames are 1-based. Not yet validated on Blender.
+if '--frames-dir' in argv:
+ fdir=Path(argv[argv.index('--frames-dir')+1]);fdir.mkdir(parents=True,exist_ok=True)
+ s.frame_start=int(argv[argv.index('--frame-start')+1])+1;s.frame_end=int(argv[argv.index('--frame-end')+1])+1
+ s.render.image_settings.file_format='PNG';s.render.filepath=str(fdir/'blender_######')
 bpy.ops.render.render(animation=True)
 print('BotRanch_FACTORY_COMPLETE',str(out/'factory.mp4'))
