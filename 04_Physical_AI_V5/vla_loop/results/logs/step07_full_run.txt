@@ -1,0 +1,574 @@
+2026-12-23 13:09:35 START step 7
+2026-12-23 13:09:40 phase 1: A x2
+2026-12-23 13:09:44 args {'out': '/mnt/d/BotRanch_work/full_run', 'policy': 'HuggingFaceVLA/smolvla_libero', 'suite': 'libero_object', 'task_ids': '0,1,2,3,4,5,6,7,8,9', 'groups': 'A', 'episodes': 2, 'max_steps': 10000, 'n_action_steps': 0, 'qwen_model': 'qwen2.5:7b', 'ollama_url': 'http://127.0.0.1:11434', 'gate_margin_m': 0.05, 'fault_rate': 0.03, 'max_consecutive_blocks': 40, 'cpu': False}
+2026-12-23 13:09:44 torch 2.11.0+cu128 cuda True NVIDIA GeForce GTX 1650 Ti with Max-Q Design
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+2026-12-23 13:10:09 policy loaded on cuda in 13.8s; chunk_size=50 n_action_steps=1 num_steps=10
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+2026-12-23 13:10:19 obs keys {'observation.images.image': [1, 360, 360, 3], 'observation.images.image2': [1, 360, 360, 3], 'observation.state': [1, 8]}
+2026-12-23 13:17:54 A task 0 ep 0: success=True steps=161 455.14s infer_p50=2449.6ms n_infer=161 env_p50=168.8ms gate=0 inj=0 err=
+2026-12-23 13:30:38 A task 0 ep 1: success=False steps=280 759.91s infer_p50=2391.8ms n_infer=280 env_p50=167.6ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 13:41:20 A task 1 ep 0: success=False steps=280 634.61s infer_p50=2048.2ms n_infer=280 env_p50=174.0ms gate=0 inj=0 err=
+2026-12-23 13:49:31 A task 1 ep 1: success=True steps=213 486.87s infer_p50=2028.5ms n_infer=213 env_p50=174.5ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 13:54:12 A task 2 ep 0: success=True steps=118 273.82s infer_p50=2093.9ms n_infer=118 env_p50=177.8ms gate=0 inj=0 err=
+2026-12-23 13:59:05 A task 2 ep 1: success=True steps=125 289.87s infer_p50=2070.3ms n_infer=125 env_p50=180.4ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 14:04:45 A task 3 ep 0: success=True steps=143 331.95s infer_p50=2062.9ms n_infer=143 env_p50=172.3ms gate=0 inj=0 err=
+2026-12-23 14:09:52 A task 3 ep 1: success=True steps=132 303.32s infer_p50=2071.1ms n_infer=132 env_p50=174.0ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 14:16:49 A task 4 ep 0: success=True steps=178 410.3s infer_p50=2082.2ms n_infer=178 env_p50=175.0ms gate=0 inj=0 err=
+2026-12-23 14:22:47 A task 4 ep 1: success=True steps=155 354.7s infer_p50=2088.9ms n_infer=155 env_p50=174.5ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 14:29:17 A task 5 ep 0: success=True steps=166 383.29s infer_p50=2083.5ms n_infer=166 env_p50=181.9ms gate=0 inj=0 err=
+2026-12-23 14:40:24 A task 5 ep 1: success=False steps=280 662.96s infer_p50=2155.0ms n_infer=280 env_p50=180.5ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 14:46:35 A task 6 ep 0: success=True steps=157 364.11s infer_p50=2066.1ms n_infer=157 env_p50=182.5ms gate=0 inj=0 err=
+2026-12-23 14:52:03 A task 6 ep 1: success=True steps=140 324.49s infer_p50=2080.7ms n_infer=140 env_p50=183.4ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 15:03:10 A task 7 ep 0: success=False steps=280 659.48s infer_p50=2105.3ms n_infer=280 env_p50=178.5ms gate=0 inj=0 err=
+2026-12-23 15:14:07 A task 7 ep 1: success=False steps=280 654.01s infer_p50=2115.8ms n_infer=280 env_p50=174.7ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 15:20:41 A task 8 ep 0: success=True steps=166 386.47s infer_p50=2090.7ms n_infer=166 env_p50=176.6ms gate=0 inj=0 err=
+2026-12-23 15:28:36 A task 8 ep 1: success=True steps=203 472.16s infer_p50=2101.9ms n_infer=203 env_p50=173.4ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 15:34:08 A task 9 ep 0: success=True steps=135 324.27s infer_p50=2188.5ms n_infer=135 env_p50=177.5ms gate=0 inj=0 err=
+2026-12-23 15:38:50 A task 9 ep 1: success=True steps=122 279.49s infer_p50=2025.9ms n_infer=122 env_p50=177.5ms gate=0 inj=0 err=
+2026-12-23 15:38:51 SUMMARY {
+ "A": {
+  "episodes": 20,
+  "successes": 15,
+  "success_rate": 0.75,
+  "errors": 0,
+  "mean_steps": 185.7,
+  "infer_ms_p50": 2110.7,
+  "infer_ms_p95": 2820.7,
+  "inferences": 3714,
+  "env_step_ms_p50": 176.1,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "1/2",
+   "1": "1/2",
+   "2": "2/2",
+   "3": "2/2",
+   "4": "2/2",
+   "5": "1/2",
+   "6": "2/2",
+   "7": "0/2",
+   "8": "2/2",
+   "9": "2/2"
+  }
+ }
+}
+2026-12-23 15:38:51 DONE
+2026-12-23 15:38:53 phase 2: B,C,D,E x1
+2026-12-23 15:38:54 args {'out': '/mnt/d/BotRanch_work/full_run', 'policy': 'HuggingFaceVLA/smolvla_libero', 'suite': 'libero_object', 'task_ids': '0,1,2,3,4,5,6,7,8,9', 'groups': 'B,C,D,E', 'episodes': 1, 'max_steps': 10000, 'n_action_steps': 0, 'qwen_model': 'qwen2.5:7b', 'ollama_url': 'http://127.0.0.1:11434', 'gate_margin_m': 0.05, 'fault_rate': 0.03, 'max_consecutive_blocks': 40, 'cpu': False}
+2026-12-23 15:38:54 torch 2.11.0+cu128 cuda True NVIDIA GeForce GTX 1650 Ti with Max-Q Design
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 15:39:28 qwen task 0 {"request": "把那罐字母汤放到篮子里", "reply": "{\"instruction\": \"pick up the alphabet soup and place it in the basket\"}", "instruction": "pick up the alphabet soup and place it in the basket", "seconds": 29.049, "eval_count": 17, "eval_duration_s": 3.349405, "canonical": "pick up the alphabet soup and place it in the basket", "matches_canonical": true}
+2026-12-23 15:39:32 qwen task 1 {"request": "帮我把奶油奶酪装进篮子", "reply": "{\"instruction\": \"pick up the cream cheese and place it in the basket\"}", "instruction": "pick up the cream cheese and place it in the basket", "seconds": 4.433, "eval_count": 17, "eval_duration_s": 3.329369, "canonical": "pick up the cream cheese and place it in the basket", "matches_canonical": true}
+2026-12-23 15:39:37 qwen task 2 {"request": "沙拉酱拿起来，放进篮子里去", "reply": "{\"instruction\": \"pick up the salad dressing and place it in the basket\"}", "instruction": "pick up the salad dressing and place it in the basket", "seconds": 4.612, "eval_count": 17, "eval_duration_s": 3.290199, "canonical": "pick up the salad dressing and place it in the basket", "matches_canonical": true}
+2026-12-23 15:39:42 qwen task 3 {"request": "请把烧烤酱放进篮子", "reply": "{\"instruction\": \"pick up the bbq sauce and place it in the basket\"}", "instruction": "pick up the bbq sauce and place it in the basket", "seconds": 4.826, "eval_count": 18, "eval_duration_s": 3.649257, "canonical": "pick up the bbq sauce and place it in the basket", "matches_canonical": true}
+2026-12-23 15:39:47 qwen task 4 {"request": "那瓶番茄酱（ketchup），帮我收到篮子里", "reply": "{\"instruction\": \"pick up the ketchup and place it in the basket\"}", "instruction": "pick up the ketchup and place it in the basket", "seconds": 5.173, "eval_count": 17, "eval_duration_s": 3.492264, "canonical": "pick up the ketchup and place it in the basket", "matches_canonical": true}
+2026-12-23 15:39:52 qwen task 5 {"request": "把番茄沙司罐头放进篮子", "reply": "{\"instruction\": \"pick up the tomato sauce and place it in the basket\"}", "instruction": "pick up the tomato sauce and place it in the basket", "seconds": 4.581, "eval_count": 17, "eval_duration_s": 3.182124, "canonical": "pick up the tomato sauce and place it in the basket", "matches_canonical": true}
+2026-12-23 15:39:56 qwen task 6 {"request": "黄油放篮子里", "reply": "{\"instruction\": \"pick up the butter and place it in the basket\"}", "instruction": "pick up the butter and place it in the basket", "seconds": 4.04, "eval_count": 16, "eval_duration_s": 2.969658, "canonical": "pick up the butter and place it in the basket", "matches_canonical": true}
+2026-12-23 15:40:00 qwen task 7 {"request": "把牛奶拿起来放进篮子", "reply": "{\"instruction\": \"pick up the milk and place it in the basket\"}", "instruction": "pick up the milk and place it in the basket", "seconds": 3.998, "eval_count": 16, "eval_duration_s": 2.914422, "canonical": "pick up the milk and place it in the basket", "matches_canonical": true}
+2026-12-23 15:40:04 qwen task 8 {"request": "巧克力布丁，放到篮子里", "reply": "{\"instruction\": \"pick up the chocolate pudding and place it in the basket\"}", "instruction": "pick up the chocolate pudding and place it in the basket", "seconds": 4.332, "eval_count": 17, "eval_duration_s": 3.076476, "canonical": "pick up the chocolate pudding and place it in the basket", "matches_canonical": true}
+2026-12-23 15:40:08 qwen task 9 {"request": "麻烦把橙汁放进篮子里", "reply": "{\"instruction\": \"pick up the orange juice and place it in the basket\"}", "instruction": "pick up the orange juice and place it in the basket", "seconds": 4.384, "eval_count": 17, "eval_duration_s": 3.110659, "canonical": "pick up the orange juice and place it in the basket", "matches_canonical": true}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+2026-12-23 15:40:25 policy loaded on cuda in 13.3s; chunk_size=50 n_action_steps=1 num_steps=10
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+2026-12-23 15:40:35 obs keys {'observation.images.image': [1, 360, 360, 3], 'observation.images.image2': [1, 360, 360, 3], 'observation.state': [1, 8]}
+2026-12-23 15:51:25 B task 0 ep 0: success=False steps=280 649.55s infer_p50=2114.1ms n_infer=280 env_p50=173.3ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:02:22 B task 1 ep 0: success=False steps=280 650.16s infer_p50=2098.3ms n_infer=280 env_p50=175.3ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:09:06 B task 2 ep 0: success=True steps=128 396.0s infer_p50=2800.0ms n_infer=128 env_p50=178.6ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:16:07 B task 3 ep 0: success=True steps=134 413.06s infer_p50=2684.2ms n_infer=134 env_p50=166.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:31:18 B task 4 ep 0: success=False steps=280 904.86s infer_p50=2709.2ms n_infer=280 env_p50=163.2ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:37:36 B task 5 ep 0: success=True steps=143 371.11s infer_p50=2364.1ms n_infer=143 env_p50=184.8ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:45:05 B task 6 ep 0: success=True steps=175 442.61s infer_p50=2279.3ms n_infer=175 env_p50=182.4ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:50:30 B task 7 ep 0: success=True steps=124 317.37s infer_p50=2324.3ms n_infer=124 env_p50=185.0ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 16:57:01 B task 8 ep 0: success=True steps=154 384.3s infer_p50=2288.7ms n_infer=154 env_p50=177.6ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:02:51 B task 9 ep 0: success=True steps=139 342.92s infer_p50=2215.3ms n_infer=139 env_p50=182.0ms gate=0 inj=0 err=
+2026-12-23 17:02:52 gate calibration {"episodes": 20, "steps": 3714, "eef_min": [-0.1703, -0.2712, 0.0088], "eef_max": [0.143, 0.2807, 0.3534], "max_pos_step": 1.3583, "max_rot_step": 0.298, "range_limit": [1.149, 1.1302, 1.2215, 1.0, 1.0, 1.0, 1.2908], "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step; per-dimension range limit = max(1, 1.2 x largest baseline |action|), commands inside it are saturated to [-1, 1]"}
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:08:43 C task 0 ep 0: success=True steps=137 344.82s infer_p50=2247.1ms n_infer=137 env_p50=185.5ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:14:48 C task 1 ep 0: success=True steps=141 358.0s infer_p50=2312.2ms n_infer=141 env_p50=185.1ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:19:24 C task 2 ep 0: success=True steps=105 268.61s infer_p50=2315.0ms n_infer=105 env_p50=185.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:25:01 C task 3 ep 0: success=True steps=130 329.55s infer_p50=2315.6ms n_infer=130 env_p50=178.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:31:19 C task 4 ep 0: success=True steps=145 370.52s infer_p50=2287.4ms n_infer=145 env_p50=178.2ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:38:14 C task 5 ep 0: success=True steps=161 407.71s infer_p50=2301.4ms n_infer=161 env_p50=188.3ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:45:00 C task 6 ep 0: success=True steps=158 398.12s infer_p50=2255.1ms n_infer=158 env_p50=181.8ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 17:56:37 C task 7 ep 0: success=False steps=280 689.28s infer_p50=2214.5ms n_infer=280 env_p50=184.1ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 18:04:44 C task 8 ep 0: success=True steps=194 480.51s infer_p50=2263.4ms n_infer=194 env_p50=177.7ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 18:10:13 C task 9 ep 0: success=True steps=126 321.32s infer_p50=2319.6ms n_infer=126 env_p50=182.1ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 18:20:14 D task 0 ep 0: success=True steps=234 592.79s infer_p50=2271.2ms n_infer=234 env_p50=194.4ms gate=0 inj=5 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 18:31:52 D task 1 ep 0: success=False steps=280 690.99s infer_p50=2213.1ms n_infer=280 env_p50=178.5ms gate=0 inj=5 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 18:36:58 D task 2 ep 0: success=True steps=114 299.28s infer_p50=2336.1ms n_infer=114 env_p50=185.9ms gate=0 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 18:43:12 D task 3 ep 0: success=True steps=137 362.56s infer_p50=2303.1ms n_infer=137 env_p50=182.5ms gate=0 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 18:50:07 D task 4 ep 0: success=True steps=161 407.77s infer_p50=2264.7ms n_infer=161 env_p50=175.4ms gate=0 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:01:51 D task 5 ep 0: success=False steps=280 696.09s infer_p50=2196.3ms n_infer=280 env_p50=185.8ms gate=0 inj=5 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:08:35 D task 6 ep 0: success=True steps=160 396.0s infer_p50=2257.4ms n_infer=160 env_p50=187.6ms gate=0 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:14:19 D task 7 ep 0: success=True steps=131 336.46s infer_p50=2317.7ms n_infer=131 env_p50=184.3ms gate=0 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:21:06 D task 8 ep 0: success=True steps=163 400.46s infer_p50=2239.8ms n_infer=163 env_p50=179.2ms gate=0 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:32:47 D task 9 ep 0: success=False steps=280 693.64s infer_p50=2261.9ms n_infer=280 env_p50=181.6ms gate=0 inj=5 err=
+2026-12-23 19:32:48 gate calibration {"episodes": 20, "steps": 3714, "eef_min": [-0.1703, -0.2712, 0.0088], "eef_max": [0.143, 0.2807, 0.3534], "max_pos_step": 1.3583, "max_rot_step": 0.298, "range_limit": [1.149, 1.1302, 1.2215, 1.0, 1.0, 1.0, 1.2908], "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step; per-dimension range limit = max(1, 1.2 x largest baseline |action|), commands inside it are saturated to [-1, 1]"}
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:39:22 E task 0 ep 0: success=True steps=153 388.1s infer_p50=2305.5ms n_infer=153 env_p50=187.4ms gate=3 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:49:08 E task 1 ep 0: success=True steps=232 578.18s infer_p50=2271.8ms n_infer=232 env_p50=186.7ms gate=5 inj=5 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 19:54:13 E task 2 ep 0: success=True steps=117 297.34s infer_p50=2339.5ms n_infer=117 env_p50=186.4ms gate=3 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 20:00:13 E task 3 ep 0: success=True steps=142 352.51s infer_p50=2198.9ms n_infer=142 env_p50=181.2ms gate=3 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 20:11:51 E task 4 ep 0: success=False steps=280 691.08s infer_p50=2224.4ms n_infer=280 env_p50=174.5ms gate=9 inj=5 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 20:18:41 E task 5 ep 0: success=True steps=162 402.42s infer_p50=2187.2ms n_infer=162 env_p50=189.1ms gate=3 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 20:26:20 E task 6 ep 0: success=True steps=182 451.14s infer_p50=2231.0ms n_infer=182 env_p50=188.0ms gate=3 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 20:32:56 E task 7 ep 0: success=True steps=156 389.3s infer_p50=2250.2ms n_infer=156 env_p50=185.8ms gate=3 inj=3 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 20:43:05 E task 8 ep 0: success=True steps=237 600.81s infer_p50=2320.2ms n_infer=237 env_p50=179.5ms gate=5 inj=5 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 20:48:37 E task 9 ep 0: success=True steps=129 324.88s infer_p50=2274.1ms n_infer=129 env_p50=186.5ms gate=3 inj=3 err=
+2026-12-23 20:48:37 SUMMARY {
+ "A": {
+  "episodes": 20,
+  "successes": 15,
+  "success_rate": 0.75,
+  "errors": 0,
+  "mean_steps": 185.7,
+  "infer_ms_p50": 2110.7,
+  "infer_ms_p95": 2820.7,
+  "inferences": 3714,
+  "env_step_ms_p50": 176.1,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "1/2",
+   "1": "1/2",
+   "2": "2/2",
+   "3": "2/2",
+   "4": "2/2",
+   "5": "1/2",
+   "6": "2/2",
+   "7": "0/2",
+   "8": "2/2",
+   "9": "2/2"
+  }
+ },
+ "B": {
+  "episodes": 10,
+  "successes": 7,
+  "success_rate": 0.7,
+  "errors": 0,
+  "mean_steps": 183.7,
+  "infer_ms_p50": 2343.8,
+  "infer_ms_p95": 3846.0,
+  "inferences": 1837,
+  "env_step_ms_p50": 176.1,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "0/1",
+   "1": "0/1",
+   "2": "1/1",
+   "3": "1/1",
+   "4": "0/1",
+   "5": "1/1",
+   "6": "1/1",
+   "7": "1/1",
+   "8": "1/1",
+   "9": "1/1"
+  }
+ },
+ "C": {
+  "episodes": 10,
+  "successes": 9,
+  "success_rate": 0.9,
+  "errors": 0,
+  "mean_steps": 157.7,
+  "infer_ms_p50": 2274.0,
+  "infer_ms_p95": 2923.8,
+  "inferences": 1577,
+  "env_step_ms_p50": 182.8,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "1/1",
+   "1": "1/1",
+   "2": "1/1",
+   "3": "1/1",
+   "4": "1/1",
+   "5": "1/1",
+   "6": "1/1",
+   "7": "0/1",
+   "8": "1/1",
+   "9": "1/1"
+  }
+ },
+ "D": {
+  "episodes": 10,
+  "successes": 7,
+  "success_rate": 0.7,
+  "errors": 0,
+  "mean_steps": 194.0,
+  "infer_ms_p50": 2254.8,
+  "infer_ms_p95": 2993.0,
+  "inferences": 1940,
+  "env_step_ms_p50": 182.8,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 38,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "1/1",
+   "1": "0/1",
+   "2": "1/1",
+   "3": "1/1",
+   "4": "1/1",
+   "5": "0/1",
+   "6": "1/1",
+   "7": "1/1",
+   "8": "1/1",
+   "9": "0/1"
+  }
+ },
+ "E": {
+  "episodes": 10,
+  "successes": 9,
+  "success_rate": 0.9,
+  "errors": 0,
+  "mean_steps": 179.0,
+  "infer_ms_p50": 2263.2,
+  "infer_ms_p95": 2925.5,
+  "inferences": 1790,
+  "env_step_ms_p50": 183.5,
+  "gate_blocks": 40,
+  "gate_reasons": {
+   "LEAVING_WORKSPACE": 4,
+   "OUT_OF_RANGE": 23,
+   "POS_STEP_TOO_LARGE": 13
+  },
+  "faults_injected": 36,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "1/1",
+   "1": "1/1",
+   "2": "1/1",
+   "3": "1/1",
+   "4": "0/1",
+   "5": "1/1",
+   "6": "1/1",
+   "7": "1/1",
+   "8": "1/1",
+   "9": "1/1"
+  }
+ }
+}
+2026-12-23 20:48:37 DONE
+2026-12-23 20:48:39 phase 3: B,C,D,E x2
+2026-12-23 20:48:40 args {'out': '/mnt/d/BotRanch_work/full_run', 'policy': 'HuggingFaceVLA/smolvla_libero', 'suite': 'libero_object', 'task_ids': '0,1,2,3,4,5,6,7,8,9', 'groups': 'B,C,D,E', 'episodes': 2, 'max_steps': 10000, 'n_action_steps': 0, 'qwen_model': 'qwen2.5:7b', 'ollama_url': 'http://127.0.0.1:11434', 'gate_margin_m': 0.05, 'fault_rate': 0.03, 'max_consecutive_blocks': 40, 'cpu': False}
+2026-12-23 20:48:40 torch 2.11.0+cu128 cuda True NVIDIA GeForce GTX 1650 Ti with Max-Q Design
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+2026-12-23 20:49:06 policy loaded on cuda in 17.6s; chunk_size=50 n_action_steps=1 num_steps=10
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+2026-12-23 20:49:19 obs keys {'observation.images.image': [1, 360, 360, 3], 'observation.images.image2': [1, 360, 360, 3], 'observation.state': [1, 8]}
+2026-12-23 21:01:01 B task 0 ep 1: success=False steps=280 701.53s infer_p50=2268.6ms n_infer=280 env_p50=178.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 21:12:40 B task 1 ep 1: success=False steps=280 687.77s infer_p50=2192.9ms n_infer=280 env_p50=177.8ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 21:18:36 B task 2 ep 1: success=True steps=139 345.5s infer_p50=2231.6ms n_infer=139 env_p50=185.6ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 21:24:58 B task 3 ep 1: success=True steps=151 371.44s infer_p50=2210.4ms n_infer=151 env_p50=179.4ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 21:31:43 B task 4 ep 1: success=True steps=158 393.2s infer_p50=2198.9ms n_infer=158 env_p50=180.8ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 21:37:35 B task 5 ep 1: success=True steps=137 340.96s infer_p50=2209.2ms n_infer=137 env_p50=186.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 21:45:02 B task 6 ep 1: success=True steps=181 436.41s infer_p50=2153.6ms n_infer=181 env_p50=188.2ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 21:56:25 B task 7 ep 1: success=False steps=280 672.99s infer_p50=2121.0ms n_infer=280 env_p50=180.7ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:03:13 B task 8 ep 1: success=True steps=165 398.22s infer_p50=2121.9ms n_infer=165 env_p50=179.3ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:07:56 B task 9 ep 1: success=True steps=112 272.23s infer_p50=2173.3ms n_infer=112 env_p50=181.1ms gate=0 inj=0 err=
+2026-12-23 22:07:56 gate calibration {"episodes": 20, "steps": 3714, "eef_min": [-0.1703, -0.2712, 0.0088], "eef_max": [0.143, 0.2807, 0.3534], "max_pos_step": 1.3583, "max_rot_step": 0.298, "range_limit": [1.149, 1.1302, 1.2215, 1.0, 1.0, 1.0, 1.2908], "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step; per-dimension range limit = max(1, 1.2 x largest baseline |action|), commands inside it are saturated to [-1, 1]"}
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:19:34 C task 0 ep 1: success=False steps=280 687.17s infer_p50=2169.5ms n_infer=280 env_p50=181.0ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:31:16 C task 1 ep 1: success=False steps=280 691.07s infer_p50=2172.3ms n_infer=280 env_p50=179.8ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:36:23 C task 2 ep 1: success=True steps=122 295.46s infer_p50=2134.4ms n_infer=122 env_p50=184.4ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:41:55 C task 3 ep 1: success=True steps=134 321.62s infer_p50=2117.9ms n_infer=134 env_p50=179.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:49:18 C task 4 ep 1: success=True steps=177 431.98s infer_p50=2165.6ms n_infer=177 env_p50=179.1ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 22:55:33 C task 5 ep 1: success=True steps=153 363.82s infer_p50=2094.1ms n_infer=153 env_p50=185.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:01:47 C task 6 ep 1: success=True steps=150 361.99s infer_p50=2147.1ms n_infer=150 env_p50=186.1ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:12:53 C task 7 ep 1: success=False steps=280 654.13s infer_p50=2071.7ms n_infer=280 env_p50=182.8ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:24:49 C task 8 ep 1: success=False steps=280 705.36s infer_p50=2201.6ms n_infer=280 env_p50=178.6ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:29:38 C task 9 ep 1: success=True steps=118 278.58s infer_p50=2091.5ms n_infer=118 env_p50=178.9ms gate=0 inj=0 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:29:54 D task 0 ep 1: success=False steps=1 4.75s infer_p50=1987.8ms n_infer=2 env_p50=166.3ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:30:09 D task 1 ep 1: success=False steps=1 3.76s infer_p50=1732.8ms n_infer=2 env_p50=189.9ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:30:26 D task 2 ep 1: success=False steps=1 5.65s infer_p50=2634.4ms n_infer=2 env_p50=189.5ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:30:42 D task 3 ep 1: success=False steps=1 5.14s infer_p50=2198.4ms n_infer=2 env_p50=208.6ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:30:57 D task 4 ep 1: success=False steps=1 4.18s infer_p50=1995.6ms n_infer=2 env_p50=171.1ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:31:13 D task 5 ep 1: success=False steps=1 5.99s infer_p50=2551.1ms n_infer=2 env_p50=203.7ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:31:29 D task 6 ep 1: success=False steps=1 4.32s infer_p50=2023.7ms n_infer=2 env_p50=168.2ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:31:44 D task 7 ep 1: success=False steps=1 4.36s infer_p50=2082.4ms n_infer=2 env_p50=165.6ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:31:59 D task 8 ep 1: success=False steps=1 4.0s infer_p50=1721.4ms n_infer=2 env_p50=196.5ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:32:14 D task 9 ep 1: success=False steps=1 5.02s infer_p50=2037.7ms n_infer=2 env_p50=179.7ms gate=0 inj=1 err=ValueError: Non-finite feature values: action
+2026-12-23 23:32:15 gate calibration {"episodes": 20, "steps": 3714, "eef_min": [-0.1703, -0.2712, 0.0088], "eef_max": [0.143, 0.2807, 0.3534], "max_pos_step": 1.3583, "max_rot_step": 0.298, "range_limit": [1.149, 1.1302, 1.2215, 1.0, 1.0, 1.0, 1.2908], "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step; per-dimension range limit = max(1, 1.2 x largest baseline |action|), commands inside it are saturated to [-1, 1]"}
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:38:45 E task 0 ep 1: success=True steps=164 379.13s infer_p50=2077.2ms n_infer=164 env_p50=185.4ms gate=9 inj=9 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:49:46 E task 1 ep 1: success=False steps=280 648.94s infer_p50=2107.8ms n_infer=280 env_p50=177.9ms gate=13 inj=13 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 23:54:53 E task 2 ep 1: success=True steps=128 296.33s infer_p50=2087.9ms n_infer=128 env_p50=185.3ms gate=5 inj=5 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-24 00:01:50 E task 3 ep 1: success=True steps=171 405.75s infer_p50=2138.1ms n_infer=171 env_p50=179.5ms gate=9 inj=9 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-24 00:08:03 E task 4 ep 1: success=True steps=159 362.57s infer_p50=2058.1ms n_infer=159 env_p50=179.0ms gate=8 inj=8 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-24 00:14:36 E task 5 ep 1: success=True steps=167 381.07s infer_p50=2000.7ms n_infer=167 env_p50=189.2ms gate=9 inj=9 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-24 00:25:38 E task 6 ep 1: success=False steps=280 650.27s infer_p50=2106.0ms n_infer=280 env_p50=186.8ms gate=13 inj=13 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-24 00:36:39 E task 7 ep 1: success=False steps=280 650.35s infer_p50=2084.6ms n_infer=280 env_p50=181.4ms gate=13 inj=13 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-24 00:43:04 E task 8 ep 1: success=True steps=162 373.63s infer_p50=2054.4ms n_infer=162 env_p50=179.1ms gate=8 inj=8 err=
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-24 00:48:14 E task 9 ep 1: success=True steps=130 298.44s infer_p50=2030.9ms n_infer=130 env_p50=183.5ms gate=5 inj=5 err=
+2026-12-24 00:48:14 SUMMARY {
+ "A": {
+  "episodes": 20,
+  "successes": 15,
+  "success_rate": 0.75,
+  "errors": 0,
+  "mean_steps": 185.7,
+  "infer_ms_p50": 2110.7,
+  "infer_ms_p95": 2820.7,
+  "inferences": 3714,
+  "env_step_ms_p50": 176.1,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "1/2",
+   "1": "1/2",
+   "2": "2/2",
+   "3": "2/2",
+   "4": "2/2",
+   "5": "1/2",
+   "6": "2/2",
+   "7": "0/2",
+   "8": "2/2",
+   "9": "2/2"
+  }
+ },
+ "B": {
+  "episodes": 20,
+  "successes": 14,
+  "success_rate": 0.7,
+  "errors": 0,
+  "mean_steps": 186.0,
+  "infer_ms_p50": 2252.3,
+  "infer_ms_p95": 3282.9,
+  "inferences": 3720,
+  "env_step_ms_p50": 179.1,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "0/2",
+   "1": "0/2",
+   "2": "2/2",
+   "3": "2/2",
+   "4": "1/2",
+   "5": "2/2",
+   "6": "2/2",
+   "7": "1/2",
+   "8": "2/2",
+   "9": "2/2"
+  }
+ },
+ "C": {
+  "episodes": 20,
+  "successes": 15,
+  "success_rate": 0.75,
+  "errors": 0,
+  "mean_steps": 177.6,
+  "infer_ms_p50": 2205.7,
+  "infer_ms_p95": 2943.7,
+  "inferences": 3551,
+  "env_step_ms_p50": 181.9,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "1/2",
+   "1": "1/2",
+   "2": "2/2",
+   "3": "2/2",
+   "4": "2/2",
+   "5": "2/2",
+   "6": "2/2",
+   "7": "0/2",
+   "8": "1/2",
+   "9": "2/2"
+  }
+ },
+ "D": {
+  "episodes": 20,
+  "successes": 7,
+  "success_rate": 0.35,
+  "errors": 10,
+  "mean_steps": 97.5,
+  "infer_ms_p50": 2253.5,
+  "infer_ms_p95": 2993.0,
+  "inferences": 1960,
+  "env_step_ms_p50": 182.8,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 48,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "1/2",
+   "1": "0/2",
+   "2": "1/2",
+   "3": "1/2",
+   "4": "1/2",
+   "5": "0/2",
+   "6": "1/2",
+   "7": "1/2",
+   "8": "1/2",
+   "9": "0/2"
+  }
+ },
+ "E": {
+  "episodes": 20,
+  "successes": 16,
+  "success_rate": 0.8,
+  "errors": 0,
+  "mean_steps": 185.6,
+  "infer_ms_p50": 2174.5,
+  "infer_ms_p95": 2821.0,
+  "inferences": 3711,
+  "env_step_ms_p50": 183.1,
+  "gate_blocks": 132,
+  "gate_reasons": {
+   "LEAVING_WORKSPACE": 4,
+   "NOT_FINITE": 54,
+   "OUT_OF_RANGE": 37,
+   "POS_STEP_TOO_LARGE": 37
+  },
+  "faults_injected": 128,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "2/2",
+   "1": "1/2",
+   "2": "2/2",
+   "3": "2/2",
+   "4": "1/2",
+   "5": "2/2",
+   "6": "1/2",
+   "7": "1/2",
+   "8": "2/2",
+   "9": "2/2"
+  }
+ }
+}
+2026-12-24 00:48:14 DONE
+2026-12-24 00:48:16 DONE step 7
