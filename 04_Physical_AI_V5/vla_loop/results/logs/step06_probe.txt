@@ -1,0 +1,174 @@
+2026-12-23 12:40:34 START step 6
+2026-12-23 12:40:34 probe 1: A, checkpoint n_action_steps, 30 steps (timing only)
+2026-12-23 12:40:38 args {'out': '/mnt/d/BotRanch_work/probe2_out/a_default', 'policy': 'HuggingFaceVLA/smolvla_libero', 'suite': 'libero_object', 'task_ids': '0', 'groups': 'A', 'episodes': 1, 'max_steps': 30, 'n_action_steps': 0, 'qwen_model': 'qwen2.5:7b', 'ollama_url': 'http://127.0.0.1:11434', 'gate_margin_m': 0.05, 'fault_rate': 0.03, 'max_consecutive_blocks': 40, 'cpu': False}
+2026-12-23 12:40:38 torch 2.11.0+cu128 cuda True NVIDIA GeForce GTX 1650 Ti with Max-Q Design
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+2026-12-23 12:41:02 policy loaded on cuda in 13.5s; chunk_size=50 n_action_steps=1 num_steps=10
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+2026-12-23 12:41:12 obs keys {'observation.images.image': [1, 360, 360, 3], 'observation.images.image2': [1, 360, 360, 3], 'observation.state': [1, 8]}
+2026-12-23 12:42:30 A task 0 ep 0: success=False steps=30 78.09s infer_p50=2212.6ms n_infer=30 env_p50=162.6ms gate=0 inj=0 err=
+2026-12-23 12:42:30 SUMMARY {
+ "A": {
+  "episodes": 1,
+  "successes": 0,
+  "success_rate": 0.0,
+  "errors": 0,
+  "mean_steps": 30.0,
+  "infer_ms_p50": 2212.6,
+  "infer_ms_p95": 3975.6,
+  "inferences": 30,
+  "env_step_ms_p50": 162.6,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "0/1"
+  }
+ }
+}
+2026-12-23 12:42:30 DONE
+2026-12-23 12:42:32 probe 2: A,C,E full episode, n_action_steps=10
+2026-12-23 12:42:33 args {'out': '/mnt/d/BotRanch_work/probe2_out/n10', 'policy': 'HuggingFaceVLA/smolvla_libero', 'suite': 'libero_object', 'task_ids': '0', 'groups': 'A,C,E', 'episodes': 1, 'max_steps': 10000, 'n_action_steps': 10, 'qwen_model': 'qwen2.5:7b', 'ollama_url': 'http://127.0.0.1:11434', 'gate_margin_m': 0.05, 'fault_rate': 0.03, 'max_consecutive_blocks': 40, 'cpu': False}
+2026-12-23 12:42:33 torch 2.11.0+cu128 cuda True NVIDIA GeForce GTX 1650 Ti with Max-Q Design
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 12:43:04 qwen task 0 {"request": "把那罐字母汤放到篮子里", "reply": "{\"instruction\": \"pick up the alphabet soup and place it in the basket\"}", "instruction": "pick up the alphabet soup and place it in the basket", "seconds": 27.111, "eval_count": 17, "eval_duration_s": 2.52059, "canonical": "pick up the alphabet soup and place it in the basket", "matches_canonical": true}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+2026-12-23 12:43:19 policy loaded on cuda in 11.9s; chunk_size=50 n_action_steps=10 num_steps=10
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+2026-12-23 12:43:30 obs keys {'observation.images.image': [1, 360, 360, 3], 'observation.images.image2': [1, 360, 360, 3], 'observation.state': [1, 8]}
+2026-12-23 12:45:40 A task 0 ep 0: success=False steps=280 130.47s infer_p50=2730.8ms n_infer=28 env_p50=151.1ms gate=0 inj=0 err=
+2026-12-23 12:45:40 gate calibration {"episodes": 1, "steps": 280, "eef_min": [-0.1526, -0.2428, 0.0809], "eef_max": [0.0006, 0.2565, 0.2727], "max_pos_step": 1.1674, "max_rot_step": 0.1366, "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step"}
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 12:54:27 C task 0 ep 0: success=False steps=280 520.79s infer_p50=2640.9ms n_infer=168 env_p50=158.7ms gate=163 inj=0 err=
+2026-12-23 12:54:28 gate calibration {"episodes": 1, "steps": 280, "eef_min": [-0.1526, -0.2428, 0.0809], "eef_max": [0.0006, 0.2565, 0.2727], "max_pos_step": 1.1674, "max_rot_step": 0.1366, "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step"}
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-12-23 13:02:18 E task 0 ep 0: success=False steps=280 464.57s infer_p50=2786.0ms n_infer=139 env_p50=160.0ms gate=139 inj=5 err=
+2026-12-23 13:02:19 SUMMARY {
+ "A": {
+  "episodes": 1,
+  "successes": 0,
+  "success_rate": 0.0,
+  "errors": 0,
+  "mean_steps": 280.0,
+  "infer_ms_p50": 2730.8,
+  "infer_ms_p95": 4034.4,
+  "inferences": 28,
+  "env_step_ms_p50": 151.1,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "0/1"
+  }
+ },
+ "C": {
+  "episodes": 1,
+  "successes": 0,
+  "success_rate": 0.0,
+  "errors": 0,
+  "mean_steps": 280.0,
+  "infer_ms_p50": 2640.9,
+  "infer_ms_p95": 4022.9,
+  "inferences": 168,
+  "env_step_ms_p50": 158.7,
+  "gate_blocks": 163,
+  "gate_reasons": {
+   "OUT_OF_RANGE": 163
+  },
+  "faults_injected": 0,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "0/1"
+  }
+ },
+ "E": {
+  "episodes": 1,
+  "successes": 0,
+  "success_rate": 0.0,
+  "errors": 0,
+  "mean_steps": 280.0,
+  "infer_ms_p50": 2786.0,
+  "infer_ms_p95": 4239.0,
+  "inferences": 139,
+  "env_step_ms_p50": 160.0,
+  "gate_blocks": 139,
+  "gate_reasons": {
+   "OUT_OF_RANGE": 135,
+   "POS_STEP_TOO_LARGE": 2,
+   "ROT_STEP_TOO_LARGE": 2
+  },
+  "faults_injected": 5,
+  "gpu_peak_mb": 1333.9,
+  "per_task": {
+   "0": "0/1"
+  }
+ }
+}
+2026-12-23 13:02:19 DONE
+2026-12-23 13:02:21 probe 3: A full episode, n_action_steps=50
+2026-12-23 13:02:22 args {'out': '/mnt/d/BotRanch_work/probe2_out/n50', 'policy': 'HuggingFaceVLA/smolvla_libero', 'suite': 'libero_object', 'task_ids': '0', 'groups': 'A', 'episodes': 1, 'max_steps': 10000, 'n_action_steps': 50, 'qwen_model': 'qwen2.5:7b', 'ollama_url': 'http://127.0.0.1:11434', 'gate_margin_m': 0.05, 'fault_rate': 0.03, 'max_consecutive_blocks': 40, 'cpu': False}
+2026-12-23 13:02:22 torch 2.11.0+cu128 cuda True NVIDIA GeForce GTX 1650 Ti with Max-Q Design
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /root/botranch/venv/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-23 13:02:41 policy loaded on cuda in 11.1s; chunk_size=50 n_action_steps=50 num_steps=10
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+2026-12-23 13:02:52 obs keys {'observation.images.image': [1, 360, 360, 3], 'observation.images.image2': [1, 360, 360, 3], 'observation.state': [1, 8]}
+2026-12-23 13:03:59 A task 0 ep 0: success=False steps=280 67.18s infer_p50=2835.8ms n_infer=6 env_p50=150.8ms gate=0 inj=0 err=
+2026-12-23 13:03:59 SUMMARY {
+ "A": {
+  "episodes": 1,
+  "successes": 0,
+  "success_rate": 0.0,
+  "errors": 0,
+  "mean_steps": 280.0,
+  "infer_ms_p50": 2835.8,
+  "infer_ms_p95": 4594.3,
+  "inferences": 6,
+  "env_step_ms_p50": 150.8,
+  "gate_blocks": 0,
+  "gate_reasons": {},
+  "faults_injected": 0,
+  "gpu_peak_mb": 1334.4,
+  "per_task": {
+   "0": "0/1"
+  }
+ }
+}
+2026-12-23 13:03:59 DONE
+memory.used [MiB], memory.total [MiB]
+0 MiB, 4096 MiB
+2026-12-23 13:04:01 DONE step 6

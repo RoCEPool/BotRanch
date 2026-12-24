@@ -69,3 +69,9 @@ python -c "from scene_compiler import compile_scene; from physical_runtime impor
 - [`distributed_render/`](distributed_render/README.md): multi-node frame rendering over a shared directory.
 
 Each is a tested software reference. By default the decoder and planners are rule-based stand-ins for models; `./run_real_models.sh` runs the decode loop and the two-tier flow on real models served locally by Ollama (7B-class and 30B-class) and writes `real_model_report.json`. Apart from that, the workstation is simulated, and nothing here has run on target hardware or on multiple nodes. Each README lists exactly what is covered.
+
+## Real-model closed loop
+
+`vla_loop/` holds the first end-to-end run with real models (Qwen2.5 7B for task understanding, SmolVLA for actions,
+a deterministic gate, LIBERO/MuJoCo for execution), its test report and all recorded data. See
+[`vla_loop/README.md`](vla_loop/README.md).

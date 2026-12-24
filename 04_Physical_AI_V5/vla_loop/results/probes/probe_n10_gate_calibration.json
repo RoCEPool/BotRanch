@@ -1,0 +1,17 @@
+{
+ "episodes": 1,
+ "steps": 280,
+ "eef_min": [
+  -0.1526,
+  -0.2428,
+  0.0809
+ ],
+ "eef_max": [
+  0.0006,
+  0.2565,
+  0.2727
+ ],
+ "max_pos_step": 1.1674,
+ "max_rot_step": 0.1366,
+ "rule": "workspace = bounding box of baseline end-effector positions (+margin); step limits = 1.2 x largest baseline step"
+}
