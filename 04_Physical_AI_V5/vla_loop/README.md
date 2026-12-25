@@ -131,7 +131,7 @@ Per task, two episodes each (S = success, F = failure):
 
 | Executed steps per inference | Result | Episode time |
 |---|---|---|
-| 1 (checkpoint setting; LeRobot evaluation script) | success at step 121 | 4 min 44 s |
+| 1 (checkpoint setting; same task and initial state, group A of the full run) | success at step 161 | 7 min 35 s |
 | 10 | failure (280 steps) | 2 min 10 s |
 | 50 | failure (280 steps) | 1 min 07 s |
 
@@ -154,6 +154,7 @@ calibrated limit with saturation described above; `results/probes/` keeps the da
 | `ja/` | Japanese edition of this report. |
 | `de/` | German edition of this report. |
 | `figures/` | The test shown stage by stage as one long image, in English and in German. |
+| `figures/real_pictures/` | The test in pictures, with real frames from the simulator: [English](figures/real_pictures/EN.md), [German](figures/real_pictures/DE.md). |
 
 ## Reproduce
 

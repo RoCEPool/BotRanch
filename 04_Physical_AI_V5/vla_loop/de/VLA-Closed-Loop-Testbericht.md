@@ -128,7 +128,7 @@ Je Aufgabe, jeweils zwei Episoden (S = Erfolg, F = Fehlschlag):
 
 | Ausgeführte Schritte je Inferenz | Ergebnis | Episodendauer |
 |---|---|---|
-| 1 (Voreinstellung des Checkpoints; Auswerteskript von LeRobot) | Erfolg in Schritt 121 | 4 min 44 s |
+| 1 (Voreinstellung des Checkpoints; gleiche Aufgabe und gleicher Anfangszustand, Gruppe A des Hauptlaufs) | Erfolg in Schritt 161 | 7 min 35 s |
 | 10 | Fehlschlag (280 Schritte) | 2 min 10 s |
 | 50 | Fehlschlag (280 Schritte) | 1 min 07 s |
 
@@ -149,6 +149,7 @@ Begrenzung umgestellt; `results/probes/` enthält die Daten von vor dieser Ände
 | `../results/logs/` | Konsolenprotokolle von Schnelltest, Vorversuch und Hauptlauf. |
 | `../launch/` | Die Shell-Skripte, die die Umgebung in WSL2 aufgebaut und jeden Schritt gestartet haben. |
 | `../figures/` | Der Test Phase für Phase als ein langes Bild, auf Englisch und auf Deutsch. |
+| `../figures/real_pictures/` | Der Test in Bildern, mit echten Aufnahmen aus dem Simulator: [Deutsch](../figures/real_pictures/DE.md). |
 
 Die Benutzeranfragen in `USER_REQUESTS` und ihre Kopien in den Protokollen sind Testeingaben und bewusst auf
 Chinesisch belassen.
