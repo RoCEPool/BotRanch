@@ -155,6 +155,7 @@ calibrated limit with saturation described above; `results/probes/` keeps the da
 | `de/` | German edition of this report. |
 | `figures/` | The test shown stage by stage as one long image, in English and in German. |
 | `figures/real_pictures/` | The test in pictures, with real frames from the simulator: [English](figures/real_pictures/EN.md), [German](figures/real_pictures/DE.md). |
+| `demo/` | 95-second 480p demo video with three complete simulator recordings: [English](demo/BotRanch_VLA_Test_Demo_480p_EN.mp4), [German](demo/BotRanch_VLA_Test_Demo_480p_DE.mp4). No sound. |
 
 ## Reproduce
 

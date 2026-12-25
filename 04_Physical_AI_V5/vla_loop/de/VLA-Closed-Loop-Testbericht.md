@@ -150,6 +150,7 @@ Begrenzung umgestellt; `results/probes/` enthält die Daten von vor dieser Ände
 | `../launch/` | Die Shell-Skripte, die die Umgebung in WSL2 aufgebaut und jeden Schritt gestartet haben. |
 | `../figures/` | Der Test Phase für Phase als ein langes Bild, auf Englisch und auf Deutsch. |
 | `../figures/real_pictures/` | Der Test in Bildern, mit echten Aufnahmen aus dem Simulator: [Deutsch](../figures/real_pictures/DE.md). |
+| `../demo/` | Demovideo (95 Sekunden, 480p, ohne Ton) mit drei vollständigen Simulatoraufzeichnungen: [Deutsch](../demo/BotRanch_VLA_Test_Demo_480p_DE.mp4). |
 
 Die Benutzeranfragen in `USER_REQUESTS` und ihre Kopien in den Protokollen sind Testeingaben und bewusst auf
 Chinesisch belassen.
