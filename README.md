@@ -62,7 +62,7 @@ description (text or voice)
 ```
 
 - **Scene compiler.** Reads factory dimensions, arm count, AMR count and the
-  safety clearance from an English or Chinese description, validates them
+  safety clearance from an oral description, validates them
   (floor 8-200 m by 6-200 m, 1-30 arms, 0-30 AMRs, clearance 0-3 m) and refuses
   layouts where the robot workcells do not fit.
 - **Physical runtime.** Deterministic per-frame simulation with nanosecond
